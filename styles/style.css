@@ -1,7 +1,8 @@
-body{
+body {
     font-family: 'Inter';
     font-size: 20px;
 }
+
 header {
     width: 100%;
     display: flex;
@@ -21,18 +22,19 @@ nav {
     align-items: center;
 }
 
-nav img{
+nav img {
     width: 200px;
 }
 
 footer {
-     width: 100%;
+    width: 100%;
     min-height: 128px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-top: 40px;
 }
+
 .footer-content {
     display: flex;
     flex-direction: column;
@@ -56,8 +58,8 @@ footer {
     position: absolute;
 }
 
-.content{
-   width: 100%;
+.content {
+    width: 100%;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -86,11 +88,11 @@ footer {
 .character p {
     color: var(--text-color);
     text-transform: capitalize;
-    
+
 }
 
 body {
-      background-color: var(--background-color);
+    background-color: var(--background-color);
     min-height: 100vh;
     margin: 0;
     display: flex;
@@ -98,7 +100,7 @@ body {
 }
 
 main {
-   width: 100%;
+    width: 100%;
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -107,9 +109,11 @@ main {
     flex: 1;
     color: var(--text-color);
 }
-.footer-content img{
+
+.footer-content img {
     width: 50px;
 }
+
 .type-images {
     display: flex;
     justify-content: center;
@@ -131,4 +135,27 @@ main {
 .character:hover {
     transform: scale(1.05);
     border-color: var(--hover-color);
+}
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 80px;
+}
+
+#load-more {
+    padding: 15px 35px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: 2px solid var(--hover-color);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#load-more:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-color);
 }

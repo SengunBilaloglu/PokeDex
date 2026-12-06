@@ -1,15 +1,18 @@
-let myResponseJSON=[];
+let myResponseJSON = [];
+let offset = 0;
+let limit = 20;
 
 async function getPokemons() {
-    let myResponse = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20");
+    let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
     let responseJSON = await myResponse.json();
 
-    myResponseJSON = await Promise.all(
+    let newPokemons = await Promise.all(
         responseJSON.results.map(async (pokemon) => {
             let response = await fetch(pokemon.url);
             return await response.json();
         })
     );
+    myResponseJSON = newPokemons;
     showPokemons();
 }
 
@@ -33,12 +36,34 @@ function showPokemons() {
             </a>
         `;
     }
+}
+
+    async function loadMorePokemons() {
+        offset += limit;
+
+        let myResponse = await fetch(
+            `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`
+        );
+
+        let responseJSON = await myResponse.json();
+
+        let newPokemons = await Promise.all(
+            responseJSON.results.map(async (pokemon) => {
+                let response = await fetch(pokemon.url);
+                return await response.json();
+            })
+        );
+
+        myResponseJSON.push(...newPokemons);
+
+        showPokemons();
+    }
 
     function showTypeImages(pokeIndex) {
-        let typeImages="";
+        let typeImages = "";
 
         for (let j = 0; j < myResponseJSON[pokeIndex].types.length; j++) {
-            let type=myResponseJSON[pokeIndex].types[j].type.name;
+            let type = myResponseJSON[pokeIndex].types[j].type.name;
             let typeId = myResponseJSON[pokeIndex].types[j].type.url.split("/").filter(Boolean).pop();
 
             let typeImage = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${typeId}.png`;
@@ -47,6 +72,3 @@ function showPokemons() {
         }
         return typeImages;
     }
-
-    
-}
