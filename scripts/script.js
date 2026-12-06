@@ -19,17 +19,8 @@ function showPokemons() {
 
     for (let i = 0; i < myResponseJSON.length; i++) {
 
-        let typeImages="";
-
-        for (let j = 0; j < myResponseJSON[i].types.length; j++) {
-            let type=myResponseJSON[i].types[j].type.name;
-            let typeId = myResponseJSON[i].types[j].type.url.split("/").filter(Boolean).pop();
-
-            let typeImage = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${typeId}.png`;
-
-            typeImages += `<img src="${typeImage}" alt="${type}">`;
-            
-        }
+        
+        
         contentRef.innerHTML += `
             <a href="" class="character">
                 <div class="character-div">   
@@ -38,10 +29,24 @@ function showPokemons() {
                     </div>
                     <p>${myResponseJSON[i].name}</p>
                     <div class="type-images">
-                        ${typeImages}
+                        ${showTypeImages(i)}
                     </div>
                 </div>
             </a>
         `;
+    }
+
+    function showTypeImages(pokeIndex) {
+        let typeImages="";
+
+        for (let j = 0; j < myResponseJSON[pokeIndex].types.length; j++) {
+            let type=myResponseJSON[pokeIndex].types[j].type.name;
+            let typeId = myResponseJSON[pokeIndex].types[j].type.url.split("/").filter(Boolean).pop();
+
+            let typeImage = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${typeId}.png`;
+
+            typeImages += `<img src="${typeImage}" alt="${type}">`;
+        }
+        return typeImages;
     }
 }
