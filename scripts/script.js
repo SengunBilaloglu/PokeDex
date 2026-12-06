@@ -48,15 +48,5 @@ function showPokemons() {
         return typeImages;
     }
 
-    function getColor(type) {
-        switch (type) {
-            case "grass":
-                return 
-                
-                break;
-        
-            default:
-                break;
-        }
-    }
+    
 }
