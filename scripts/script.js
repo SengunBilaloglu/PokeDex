@@ -18,13 +18,11 @@ function showPokemons() {
     contentRef.innerHTML = "";
 
     for (let i = 0; i < myResponseJSON.length; i++) {
-
-        
-        
+        let pokemonType = myResponseJSON[i].types[0].type.name;
         contentRef.innerHTML += `
             <a href="" class="character">
                 <div class="character-div">   
-                    <div class="img-div">             
+                    <div class="img-div ${pokemonType}">             
                         <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
                     </div>
                     <p>${myResponseJSON[i].name}</p>
@@ -48,5 +46,17 @@ function showPokemons() {
             typeImages += `<img src="${typeImage}" alt="${type}">`;
         }
         return typeImages;
+    }
+
+    function getColor(type) {
+        switch (type) {
+            case "grass":
+                return 
+                
+                break;
+        
+            default:
+                break;
+        }
     }
 }
