@@ -126,7 +126,10 @@ main {
     height: auto;
     object-fit: contain;
 }
-
+.pokemon-id-name{
+    display: flex;
+    justify-content: space-around;
+}
 .character {
     border: 2px solid transparent;
     transition: transform 0.3s ease, border-color 0.3s ease;

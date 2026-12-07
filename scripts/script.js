@@ -5,17 +5,30 @@ let limit = 20;
 const inputRef = document.getElementById("search-input");
 
 async function getPokemons() {
-    let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
-    let responseJSON = await myResponse.json();
+    
+    let contentRef = document.getElementById("content");
+    contentRef.innerHTML = `<div class="loader"></div>`;
 
-    let newPokemons = await Promise.all(
-        responseJSON.results.map(async (pokemon) => {
-            let response = await fetch(pokemon.url);
-            return await response.json();
-        })
-    );
-    myResponseJSON = newPokemons;
-    showPokemons();
+    try {
+        let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
+        let responseJSON = await myResponse.json();
+
+        let newPokemons = await Promise.all(
+            responseJSON.results.map(async (pokemon) => {
+                let response = await fetch(pokemon.url);
+                return await response.json();
+            })
+        );
+        myResponseJSON = newPokemons;
+        showPokemons();
+        document.getElementById("load-more").style.display = "flex";
+    } catch (error) {
+        contentRef.innerHTML =
+            "<h2 class='not-found'>Pokémonlar yüklenemedi!</h2>";
+        document.getElementById("load-more").style.display = "none";
+        console.error(error);
+    }
+
 }
 
 function showPokemons() {
@@ -30,7 +43,10 @@ function showPokemons() {
                     <div class="img-div ${pokemonType}">             
                         <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
                     </div>
-                    <p>${myResponseJSON[i].name}</p>
+                    <div class="pokemon-id-name">
+                        <p>#${myResponseJSON[i].id}</p>
+                        <p>${myResponseJSON[i].name}</p>
+                    </div>
                     <div class="type-images">
                         ${showTypeImages(i)}
                     </div>
@@ -86,7 +102,6 @@ async function searchPokemons() {
         return;
     }
 
-    isSearching = true;
     contentRef.innerHTML = `<div class="loader"></div>`;
     document.getElementById("load-more").style.display = "none";
 
