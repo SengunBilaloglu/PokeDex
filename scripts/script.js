@@ -79,14 +79,14 @@ async function searchPokemons() {
     let keyword = inputRef.value.toLowerCase().trim();
     let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=1351`);
     let responseJSON = await myResponse.json();
-    let searchResults =[];
+    let searchResults = [];
 
     if (keyword.length < 3) {
         getPokemons();
-        return;        
+        return;
     }
     searchResults = responseJSON.results.filter(pokemon => pokemon.name.includes(keyword));
-    
+
     let newPokemons = await Promise.all(
         searchResults.map(async (pokemon) => {
             let response = await fetch(pokemon.url);
@@ -94,10 +94,16 @@ async function searchPokemons() {
         })
     );
 
-    // Global diziyi güncelle
     myResponseJSON = newPokemons;
 
-    // Kartları ekrana bas
     showPokemons();
 
+    if (searchResults.length === 0) {
+        myResponseJSON = [];
+        showPokemons();
+
+        document.getElementById("content").innerHTML =
+            "<h2 class='not-found'>Pokemon not found!</h2>";
+        return;
+    }
 }

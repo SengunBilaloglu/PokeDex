@@ -159,3 +159,15 @@ main {
     background-color: var(--hover-color);
     color: var(--primary-color);
 }
+.not-found {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 300px;
+    color: #ff5350;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
