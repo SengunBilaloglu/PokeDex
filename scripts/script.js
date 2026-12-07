@@ -77,33 +77,46 @@ function showTypeImages(pokeIndex) {
 
 async function searchPokemons() {
     let keyword = inputRef.value.toLowerCase().trim();
-    let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=1351`);
-    let responseJSON = await myResponse.json();
     let searchResults = [];
+    let contentRef = document.getElementById("content");
 
     if (keyword.length < 3) {
         getPokemons();
+        document.getElementById("load-more").style.display = "flex";
         return;
     }
-    searchResults = responseJSON.results.filter(pokemon => pokemon.name.includes(keyword));
 
-    let newPokemons = await Promise.all(
-        searchResults.map(async (pokemon) => {
-            let response = await fetch(pokemon.url);
-            return await response.json();
-        })
-    );
+    isSearching = true;
+    contentRef.innerHTML = `<div class="loader"></div>`;
+    document.getElementById("load-more").style.display = "none";
 
-    myResponseJSON = newPokemons;
+    try {
+        let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=1351`);
+        let responseJSON = await myResponse.json();
+        searchResults = responseJSON.results.filter(pokemon =>
+            pokemon.name.includes(keyword));
 
-    showPokemons();
+        if (searchResults.length === 0) {
+            myResponseJSON = [];
+            showPokemons();
+            contentRef.innerHTML =
+                "<h2 class='not-found'>Pokemon not found!</h2>";
+            return;
+        }
+        let newPokemons = await Promise.all(
+            searchResults.map(async (pokemon) => {
+                let response = await fetch(pokemon.url);
+                return await response.json();
+            })
+        );
+        myResponseJSON = newPokemons;
 
-    if (searchResults.length === 0) {
-        myResponseJSON = [];
         showPokemons();
 
-        document.getElementById("content").innerHTML =
-            "<h2 class='not-found'>Pokemon not found!</h2>";
-        return;
+    } catch (error) {
+        contentRef.innerHTML =
+            "<h2 class='not-found'>Error!</h2>";
+
+        console.error(error);
     }
 }
