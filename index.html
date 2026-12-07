@@ -7,14 +7,13 @@
     <link rel="icon" href="./assets/img/250px-Poké_Ball_icon.svg.png" type="image/x-icon">
     <link rel="stylesheet" href="./styles/style.css">
     <link rel="stylesheet" href="./styles/assets.css">
-    <link rel="stylesheet" href="./styles/pokemon-colours.css">
-    <script src="./scripts/script.js"></script>
+    <link rel="stylesheet" href="./styles/pokemon-colors.css">
 </head>
 <body onload="getPokemons()">
     <header>
         <nav>
             <img class="logo" src="./assets/img/330px-Pokemon_logo.png">
-            <input type="search">
+            <input type="text" id="search-input" onkeyup="searchPokemons()" placeholder="Search Pokemon">
         </nav>
     </header>
     <main class="content" id="content">
@@ -29,5 +28,6 @@
                 <img src="./assets/img/250px-Poké_Ball_icon.svg.png" alt="da-icon">
         </div>
     </footer>
+    <script src="./scripts/script.js"></script>
 </body>
 </html>
