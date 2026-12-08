@@ -152,7 +152,12 @@ async function searchPokemons() {
 
 const dialogRef = document.getElementById("dialog-card");
 
-function openDialog(index) {
+let currentIndex = 0;
+
+
+async function openDialog(index) {
+    currentIndex = index;
+   
     let pokemon = myResponseJSON[index];
     document.getElementById("dialog-name").innerText = pokemon.name;
     document.getElementById("dialog-img").src = pokemon.sprites.other["official-artwork"].front_default;
@@ -178,3 +183,24 @@ dialogRef.addEventListener("click", (event) => {
         dialogRef.close();
     }
 });
+
+function nextPokemon() {
+    if (currentIndex<19) {
+        currentIndex++;    
+    }
+    else{
+        currentIndex=0;
+    }
+    
+    openDialog(currentIndex);
+}
+
+function previousPokemon() {
+    if (currentIndex>0) {
+        currentIndex--;   
+    }
+    else{
+        currentIndex=19;
+    }
+    openDialog(currentIndex);
+}
