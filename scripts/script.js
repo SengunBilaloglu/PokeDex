@@ -41,13 +41,13 @@ function showPokemons() {
         contentRef.innerHTML += `
             <div id="character" class="character" onclick="openDialog(${i})">
                 <div class="character-div">   
-                    <div class="img-div ${pokemonType}">             
-                        <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
-                    </div>
                     <div class="pokemon-id-name">
-                        <p>#${myResponseJSON[i].id}</p>
+                        <p class="pokemon-id">#${myResponseJSON[i].id}</p>
                         <p>${myResponseJSON[i].name}</p>
                     </div>
+                    <div class="img-div ${pokemonType}">             
+                        <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
+                    </div>                    
                     <div class="type-images">
                         ${showTypeImages(i)}
                     </div>

@@ -25,7 +25,8 @@ nav {
 nav img {
     width: 200px;
 }
-main{
+
+main {
     width: 1440px;
 }
 
@@ -130,13 +131,22 @@ main {
     height: auto;
     object-fit: contain;
 }
-.pokemon-id-name{
+
+.pokemon-id-name {
     display: flex;
     justify-content: space-around;
+    align-items: center;
 }
+
 .character {
     border: 2px solid transparent;
     transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.character-div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px
 }
 
 .character:hover {
@@ -166,6 +176,7 @@ main {
     background-color: var(--hover-color);
     color: var(--primary-color);
 }
+
 .not-found {
     display: flex;
     justify-content: center;
@@ -198,34 +209,41 @@ main {
         transform: rotate(360deg);
     }
 }
-.dialog-card{
+
+.dialog-card {
     width: 300px;
     background-color: var(--primary-color);
-    
+
     border-radius: 30px;
     text-align: center;
     color: var(--text-color);
     border: none;
 }
-.dialog-card > #dialog-img{
+
+.dialog-card>#dialog-img {
     width: 200px;
 }
-.dialog-header{
+
+.dialog-header {
     display: flex;
-    align-items:end;
+    align-items: end;
 }
+
 dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.6); 
-  backdrop-filter: blur(3px); 
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
 }
-.dialog-arrows > a{
+
+.dialog-arrows>a {
     cursor: pointer;
 }
-.dialog-arrows{
+
+.dialog-arrows {
     display: flex;
     justify-content: space-between;
 }
-.close-btn{
+
+.close-btn {
     position: absolute;
     top: 15px;
     right: 15px;
@@ -235,4 +253,8 @@ dialog::backdrop {
     font-size: 30px;
     cursor: pointer;
     line-height: 1;
+}
+
+.pokemon-id {
+    font-size: 16px;
 }
