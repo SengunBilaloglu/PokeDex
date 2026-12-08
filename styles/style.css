@@ -93,7 +93,6 @@ footer {
 .character p {
     color: var(--text-color);
     text-transform: capitalize;
-
 }
 
 body {
@@ -131,14 +130,19 @@ main {
     height: auto;
     object-fit: contain;
 }
-.symbols{
-    width: 50px;
+
+.arrow{
+    transition: 0.5ms ease;
+}
+.arrow:hover{
+    font-size: 20px;
 }
 
 .pokemon-id-name {
     display: flex;
     justify-content: space-around;
     align-items: center;
+    text-transform: capitalize;
 }
 
 .character {
@@ -170,7 +174,6 @@ main {
     border: 2px solid var(--hover-color);
     border-radius: 10px;
     font-size: 16px;
-    font-weight: bold;
     cursor: pointer;
     transition: all 0.3s ease;
 }
@@ -216,7 +219,6 @@ main {
 .dialog-card {
     width: 300px;
     background-color: var(--primary-color);
-
     border-radius: 30px;
     text-align: center;
     color: var(--text-color);
@@ -244,6 +246,8 @@ dialog::backdrop {
 .dialog-arrows {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    height: 30px;    
 }
 
 .close-btn {

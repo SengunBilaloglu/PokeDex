@@ -26,7 +26,7 @@ async function getPokemons() {
         document.getElementById("load-more").style.display = "flex";
     } catch (error) {
         contentRef.innerHTML =
-            "<h2 class='not-found'>Pokémonlar yüklenemedi!</h2>";
+            "<h2 class='not-found'>Pokemons not found!</h2>";
         document.getElementById("load-more").style.display = "none";
         console.error(error);
     }
@@ -37,13 +37,13 @@ function showPokemons() {
     contentRef.innerHTML = "";
 
     for (let i = 0; i < myResponseJSON.length; i++) {
-        let pokemonType = myResponseJSON[i].types[0].type.name;
+        let pokemonType = myResponseJSON[i].types[0].type.name.toUpperCase();
         contentRef.innerHTML += `
             <div id="character" class="character" onclick="openDialog(${i})">
                 <div class="character-div">   
                     <div class="pokemon-id-name">
-                        <p class="pokemon-id">#${myResponseJSON[i].id}</p>
-                        <p>${myResponseJSON[i].name}</p>
+                        <h5 class="pokemon-id">#${myResponseJSON[i].id}</h5>
+                        <h5>${myResponseJSON[i].name}</h5>
                     </div>
                     <div class="img-div ${pokemonType}">             
                         <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
