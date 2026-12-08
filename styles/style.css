@@ -225,3 +225,14 @@ dialog::backdrop {
     display: flex;
     justify-content: space-between;
 }
+.close-btn{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: var(--meal-bg);
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+}
