@@ -152,13 +152,27 @@ async function searchPokemons() {
 
 const dialogRef = document.getElementById("dialog-card");
 
-let currentIndex = 0;
+let currentPokemonIndex = 0;
+let allPokemons=[];
+
+async function getAllPokemons() {
+    let response=await fetch(
+        "https://pokeapi.co/api/v2/pokemon?limit=2000"
+    );
+    let responseJSON=await response.json();
+    allPokemons=responseJSON.results;
+}
 
 
 async function openDialog(index) {
-    currentIndex = index;
+    currentPokemonIndex = index;
    
     let pokemon = myResponseJSON[index];
+
+    currentPokemonIndex = allPokemons.findIndex(
+        p => p.name === pokemon.name
+    );
+
     document.getElementById("dialog-name").innerText = pokemon.name;
     document.getElementById("dialog-img").src = pokemon.sprites.other["official-artwork"].front_default;
     document.getElementById("dialog-img").alt =
@@ -184,23 +198,80 @@ dialogRef.addEventListener("click", (event) => {
     }
 });
 
-function nextPokemon() {
-    if (currentIndex<19) {
-        currentIndex++;    
-    }
-    else{
-        currentIndex=0;
-    }
+async function nextPokemon() {
+    // currentIndex++;  
+    // if (currentIndex>=allPokemons.length) {
+    //         currentIndex=0;
+    // }
     
-    openDialog(currentIndex);
+    // openDialog(currentIndex);
+
+    currentPokemonIndex++;
+
+    if (currentPokemonIndex >= allPokemons.length) {
+        currentPokemonIndex = 0;
+    }
+
+    let response = await fetch(
+        allPokemons[currentPokemonIndex].url
+    );
+
+    let pokemon = await response.json();
+
+    showPokemonInDialog(pokemon);
 }
 
-function previousPokemon() {
-    if (currentIndex>0) {
-        currentIndex--;   
+
+// function previousPokemon() {
+//     currentIndex--; 
+//     if (currentIndex<0) {
+//           currentIndex=allPokemons.length-1;
+//     }
+    
+//     openDialog(currentIndex);
+// }
+async function previousPokemon() {
+    currentPokemonIndex--;
+
+    if (currentPokemonIndex < 0) {
+        currentPokemonIndex = allPokemons.length - 1;
     }
-    else{
-        currentIndex=19;
+
+    let response = await fetch(
+        allPokemons[currentPokemonIndex].url
+    );
+
+    let pokemon = await response.json();
+
+    showPokemonInDialog(pokemon);
+}
+function showPokemonInDialog(pokemon) {
+    document.getElementById("dialog-name").innerText = pokemon.name;
+
+    document.getElementById("dialog-img").src =
+        pokemon.sprites.other["official-artwork"].front_default;
+
+    document.getElementById("dialog-img").alt = pokemon.name;
+
+    document.getElementById("dialog-id").innerText =
+        "#" + pokemon.id;
+
+    let typeImages = "";
+
+    for (let j = 0; j < pokemon.types.length; j++) {
+        let typeId = pokemon.types[j].type.url
+            .split("/")
+            .filter(Boolean)
+            .pop();
+
+        let type = pokemon.types[j].type.name;
+
+        typeImages += `
+            <img style="width:30px"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/${typeId}.png"
+            alt="${type}">
+        `;
     }
-    openDialog(currentIndex);
+
+    document.getElementById("dialog-types").innerHTML = typeImages;
 }
