@@ -78,6 +78,7 @@ footer {
     text-align: center;
     box-sizing: border-box;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .character img {

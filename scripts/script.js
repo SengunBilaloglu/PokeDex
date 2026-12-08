@@ -3,10 +3,10 @@ let offset = 0;
 let limit = 20;
 
 const inputRef = document.getElementById("search-input");
-const characterRef=document.getElementById("character-card");
+const characterRef = document.getElementById("character-card");
 
 async function getPokemons() {
-    
+
     let contentRef = document.getElementById("content");
     contentRef.innerHTML = `<div class="loader"></div>`;
 
@@ -29,7 +29,6 @@ async function getPokemons() {
         document.getElementById("load-more").style.display = "none";
         console.error(error);
     }
-
 }
 
 function showPokemons() {
@@ -39,7 +38,7 @@ function showPokemons() {
     for (let i = 0; i < myResponseJSON.length; i++) {
         let pokemonType = myResponseJSON[i].types[0].type.name;
         contentRef.innerHTML += `
-            <a id="character-card" href="" class="character" onclick="openDialog()">
+            <div id="character" class="character" onclick="openDialog(${i})">
                 <div class="character-div">   
                     <div class="img-div ${pokemonType}">             
                         <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
@@ -52,7 +51,7 @@ function showPokemons() {
                         ${showTypeImages(i)}
                     </div>
                 </div>
-            </a>
+            </div>
         `;
     }
 }
@@ -139,10 +138,29 @@ async function searchPokemons() {
 
 const dialogRef = document.getElementById("dialog-card");
 
-characterRef.addEventListener("click", () => {
-  dialogRef.showModal();
-});
+function openDialog(index) {
+    let pokemon = myResponseJSON[index];
+    document.getElementById("dialog-name").innerText = pokemon.name;
+    document.getElementById("dialog-img").src = pokemon.sprites.other["official-artwork"].front_default;
+    document.getElementById("dialog-img").alt =
+        pokemon.name;
+
+    document.getElementById("dialog-id").innerText =
+        "#" + pokemon.id;
+
+    document.getElementById("dialog-types").innerHTML =
+        showTypeImages(index);
+
+    dialogRef.showModal();
+}
+
 
 document.getElementById("close-card").addEventListener("click", () => {
-  dialogRef.close();
+    dialogRef.close();
 }); 
+
+dialogRef.addEventListener("click", (event) => {
+    if (event.target === dialogRef) {
+        dialogRef.close();
+    }
+});
