@@ -131,6 +131,9 @@ main {
     height: auto;
     object-fit: contain;
 }
+.symbols{
+    width: 50px;
+}
 
 .pokemon-id-name {
     display: flex;

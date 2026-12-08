@@ -91,6 +91,19 @@ function showTypeImages(pokeIndex) {
     }
     return typeImages;
 }
+function showTypeSymbols(pokeIndex) {
+    let typeImages = "";
+
+    for (let j = 0; j < myResponseJSON[pokeIndex].types.length; j++) {
+        let type = myResponseJSON[pokeIndex].types[j].type.name;
+        let typeId = myResponseJSON[pokeIndex].types[j].type.url.split("/").filter(Boolean).pop();
+
+        let typeImage = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/${typeId}.png`;
+
+        typeImages += `<img style="width:30px" src="${typeImage}" alt="${type}">`;
+    }
+    return typeImages;
+}
 
 async function searchPokemons() {
     let keyword = inputRef.value.toLowerCase().trim();
@@ -150,7 +163,7 @@ function openDialog(index) {
         "#" + pokemon.id;
 
     document.getElementById("dialog-types").innerHTML =
-        showTypeImages(index);
+        showTypeSymbols(index);
 
     dialogRef.showModal();
 }
