@@ -9,7 +9,7 @@
 
 :root {
     --background-color: rgb(4, 14, 18);
-    --primary-color: rgba(6, 23, 30, 1);
+    --primary-color: #06171e;
     --hover-color: #F7D02C;
     --text-color: rgba(255, 255, 255, 1);
 }

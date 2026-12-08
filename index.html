@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="./styles/assets.css">
     <link rel="stylesheet" href="./styles/pokemon-colors.css">
 </head>
+
 <body onload="getPokemons()">
     <header>
         <nav>
@@ -22,12 +24,23 @@
     <div class="load-more-container">
         <button onclick="loadMorePokemons()" id="load-more" class="load-more">Load more</button>
     </div>
-    
+
+    <dialog id="dialog-card" class="dialog-card">
+        <span class="dialog-header">
+            <button class="close-btn" id="close-card" aria-label="Close">×</button>
+        </span>
+        <h3 id="dialog-name"></h3>
+        <img id="dialog-img" src="" alt="">
+        <p id="dialog-id"></p>
+        <div id="dialog-types" class="type-images"></div>
+    </dialog>
+
     <footer>
         <div class="footer-content">
-                <img src="./assets/img/250px-Poké_Ball_icon.svg.png" alt="da-icon">
+            <img src="./assets/img/250px-Poké_Ball_icon.svg.png" alt="da-icon">
         </div>
     </footer>
     <script src="./scripts/script.js"></script>
 </body>
+
 </html>

@@ -3,6 +3,7 @@ let offset = 0;
 let limit = 20;
 
 const inputRef = document.getElementById("search-input");
+const characterRef=document.getElementById("character-card");
 
 async function getPokemons() {
     
@@ -38,7 +39,7 @@ function showPokemons() {
     for (let i = 0; i < myResponseJSON.length; i++) {
         let pokemonType = myResponseJSON[i].types[0].type.name;
         contentRef.innerHTML += `
-            <a href="" class="character">
+            <a id="character-card" href="" class="character" onclick="openDialog()">
                 <div class="character-div">   
                     <div class="img-div ${pokemonType}">             
                         <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">
@@ -84,7 +85,7 @@ function showTypeImages(pokeIndex) {
         let type = myResponseJSON[pokeIndex].types[j].type.name;
         let typeId = myResponseJSON[pokeIndex].types[j].type.url.split("/").filter(Boolean).pop();
 
-        let typeImage = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${typeId}.png`;
+        let typeImage = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/${typeId}.png`;
 
         typeImages += `<img src="${typeImage}" alt="${type}">`;
     }
@@ -135,3 +136,13 @@ async function searchPokemons() {
         console.error(error);
     }
 }
+
+const dialogRef = document.getElementById("dialog-card");
+
+characterRef.addEventListener("click", () => {
+  dialogRef.showModal();
+});
+
+document.getElementById("close-card").addEventListener("click", () => {
+  dialogRef.close();
+}); 
