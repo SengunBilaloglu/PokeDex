@@ -195,4 +195,30 @@ main {
         transform: rotate(360deg);
     }
 }
-
+.dialog-card{
+    width: 300px;
+    background-color: var(--primary-color);
+    
+    border-radius: 30px;
+    text-align: center;
+    color: var(--text-color);
+    border: none;
+}
+.dialog-card > #dialog-img{
+    width: 200px;
+}
+.dialog-header{
+    display: flex;
+    align-items:end;
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.6); 
+  backdrop-filter: blur(3px); 
+}
+.dialog-arrows > a{
+    cursor: pointer;
+}
+.dialog-arrows{
+    display: flex;
+    justify-content: space-between;
+}
