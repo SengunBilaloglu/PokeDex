@@ -9,6 +9,7 @@ async function getPokemons() {
 
     let contentRef = document.getElementById("content");
     contentRef.innerHTML = `<div class="loader"></div>`;
+    document.getElementById("load-more").style.display = "none";
 
     try {
         let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
@@ -157,7 +158,7 @@ function openDialog(index) {
 
 document.getElementById("close-card").addEventListener("click", () => {
     dialogRef.close();
-}); 
+});
 
 dialogRef.addEventListener("click", (event) => {
     if (event.target === dialogRef) {
