@@ -41,7 +41,7 @@ function showPokemons() {
         contentRef.innerHTML += pokemonCardTemplate(i);
     }
 }
-        
+
 async function loadMorePokemons() {
     offset += limit;
 
@@ -131,15 +131,15 @@ async function searchPokemons() {
 }
 
 let currentPokemonIndex = 0;
-let allPokemons=[];
+let allPokemons = [];
 
 async function getAllPokemons() {
     if (allPokemons.length > 0) return;
-    let response=await fetch(
+    let response = await fetch(
         "https://pokeapi.co/api/v2/pokemon?limit=2000"
     );
-    let responseJSON=await response.json();
-    allPokemons=responseJSON.results;
+    let responseJSON = await response.json();
+    allPokemons = responseJSON.results;
 }
 
 async function openDialog(index) {
@@ -150,7 +150,7 @@ async function openDialog(index) {
         p => p.name === pokemon.name
     );
 
-       if (currentPokemonIndex === -1) {
+    if (currentPokemonIndex === -1) {
         console.error("Pokemon bulunamadı!");
         return;
     }
@@ -169,7 +169,7 @@ document.getElementById("close-card").addEventListener("click", () => {
 dialogRef.addEventListener("click", (event) => {
     if (event.target === dialogRef) {
         dialogRef.close();
-    }else {
+    } else {
         event.stopPropagation();
     }
 });
@@ -211,6 +211,16 @@ async function previousPokemon() {
 }
 
 async function showPokemonInDialog(pokemon) {
+    const dialogCard = document.getElementById("dialog-card");
+
+    dialogCard.classList.remove(
+        "fire", "water", "grass", "electric",
+        "bug", "poison", "normal", "flying",
+        "ground", "rock", "fighting", "psychic",
+        "ice", "ghost", "dragon", "dark",
+        "steel", "fairy"
+    );
+
     document.getElementById("dialog-name").innerText = pokemon.name;
     document.getElementById("dialog-img").src =
         pokemon.sprites.other["official-artwork"].front_default;
@@ -231,6 +241,7 @@ async function showPokemonInDialog(pokemon) {
             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/${typeId}.png"
             alt="${type}">
         `;
+        dialogCard.classList.add(type);
     }
 
     document.getElementById("dialog-types").innerHTML = typeImages;

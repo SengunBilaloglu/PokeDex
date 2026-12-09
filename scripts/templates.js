@@ -5,7 +5,7 @@ function pokemonCardTemplate(i) {
                 <div class="character-div">   
                     <div class="pokemon-id-name">
                         <h5 class="pokemon-id">#${myResponseJSON[i].id}</h5>
-                        <h5>${myResponseJSON[i].name}</h5>
+                        <h5 class="pokemon-name">${myResponseJSON[i].name}</h5>
                     </div>
                     <div class="img-div">             
                         <img src="${myResponseJSON[i].sprites.other['official-artwork'].front_default}" alt="${myResponseJSON[i].name}">

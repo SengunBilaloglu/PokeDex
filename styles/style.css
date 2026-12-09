@@ -120,6 +120,13 @@ main {
 
 .type-images {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.type-images-dialog {
+    display: flex;
     justify-content: right;
     align-items: center;
     gap: 10px;
@@ -143,6 +150,10 @@ main {
     justify-content: space-around;
     align-items: center;
     text-transform: capitalize;
+}
+
+.pokemon-name{
+    font-size: 18px;
 }
 
 .character {
@@ -240,6 +251,7 @@ dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(3px);
 }
+
 .dialog-id-name{
     display: flex;
     justify-content: space-between;
@@ -250,15 +262,18 @@ dialog::backdrop {
     margin-top: 20px;
     height: 60px;
 }
-.dialog-id{
-   
-    opacity: 0.4;
+
+.dialog-id{   
+    opacity: 0.7;
 }
+
 .dialog-name{
-    font-size: 20px;
+    font-size: 25px;
     font-weight: bold;
     margin-left: 20px;
+    margin-top: 25px;
 }
+
 .dialog-arrows>a {
     cursor: pointer;
 }
@@ -286,6 +301,7 @@ dialog::backdrop {
 
 .pokemon-id {
     font-size: 16px;
+    opacity: 0.8;
 }
 
 .dialog-info {
@@ -347,7 +363,7 @@ dialog::backdrop {
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
     font-size: 13px;
 }
 
@@ -413,7 +429,7 @@ dialog::backdrop {
 }
 
 .evolution-item img {
-    width: 70px;
+    width: 60px;
     max-width: 100%;
 }
 
