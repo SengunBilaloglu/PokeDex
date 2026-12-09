@@ -302,3 +302,87 @@ async function showPokemonDetails(pokemon) {
         console.error("Pokemon details error:", error);
     }
 }
+
+function showStats(pokemon) {
+    const statsRef = document.getElementById("stats-content");
+
+    const statNames = {
+        hp: "HP",
+        attack: "Attack",
+        defense: "Defense",
+        "special-attack": "Sp. Attack",
+        "special-defense": "Sp. Defense",
+        speed: "Speed"
+    };
+
+    const maxStat = 255;
+
+    statsRef.innerHTML = pokemon.stats.map(stat => {
+        const name = statNames[stat.stat.name];
+        const value = stat.base_stat;
+        const percentage = (value / maxStat) * 100;
+
+        return `
+            <div class="stat-row">
+                <span class="stat-name">${name}</span>
+                <span class="stat-value">${value}</span>
+
+                <div class="stat-bar">
+                    <div class="stat-fill"
+                         style="width: ${percentage}%">
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    const total = pokemon.stats.reduce(
+        (sum, stat) => sum + stat.base_stat, 0
+    );
+
+    statsRef.innerHTML += `
+        <div class="info-row total-stat">
+            <span>Total</span>
+            <span>${total}</span>
+        </div>
+    `;
+}
+
+async function showEvolution(chain) {
+    const evolutionRef =
+        document.getElementById("evolution-content");
+
+    const evolutionNames = [];
+
+    function getEvolutionNames(node) {
+        evolutionNames.push(node.species.name);
+
+        node.evolves_to.forEach(next => {
+            getEvolutionNames(next);
+        });
+    }
+
+    getEvolutionNames(chain);
+
+    const pokemonData = await Promise.all(
+        evolutionNames.map(async name => {
+            const response = await fetch(
+                `https://pokeapi.co/api/v2/pokemon/${name}`
+            );
+
+            return await response.json();
+        })
+    );
+
+    evolutionRef.innerHTML = pokemonData.map(pokemon => `
+        <div class="evolution-item">
+            <img src="${pokemon.sprites.other['official-artwork'].front_default}"
+                 alt="${pokemon.name}">
+
+            <span>#${pokemon.id}</span>
+            <h4>${pokemon.name}</h4>
+        </div>
+    `).join(`
+        <div class="evolution-arrow">→</div>
+    `);
+}
