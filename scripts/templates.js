@@ -1,6 +1,6 @@
 function pokemonCardTemplate(i) {
     let pokemonType = myResponseJSON[i].types[0].type.name.toUpperCase();
-        return `
+    return `
             <div id="character" class="character ${pokemonType.toLowerCase()}" onclick="openDialog(${i})">
                 <div class="character-div">   
                     <div class="pokemon-id-name">
