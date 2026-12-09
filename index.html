@@ -14,7 +14,9 @@
 <body onload="getPokemons(); getAllPokemons()">
     <header>
         <nav>
-            <img class="logo" src="./assets/img/330px-Pokemon_logo.png">
+            <a href="index.html">
+                <img class="logo" src="./assets/img/330px-Pokemon_logo.png">
+            </a>
             <input type="text" id="search-input" onkeyup="searchPokemons()" placeholder="Search Pokemon">
         </nav>
     </header>
@@ -26,10 +28,11 @@
     </div>
 
     <dialog id="dialog-card" class="dialog-card">
+        
         <span class="dialog-header">
             <button class="close-btn" id="close-card" aria-label="Close">×</button>
         </span>
-        <div class="pokemon-id-name">
+        <div class="dialog-id-name">
             <h5 id="dialog-id"></h5>
             <h5 id="dialog-name"></h5>
         </div>
@@ -39,6 +42,9 @@
         <div class="dialog-arrows">
             <a class="arrow" onclick="previousPokemon()"><p>&#129092;</p></a>
             <a class="arrow" onclick="nextPokemon()">&#129094;</a>
+        </div>
+        <div id="dialog-info" class="dialog-info">
+
         </div>
 
     </dialog>

@@ -163,7 +163,6 @@ async function getAllPokemons() {
     allPokemons=responseJSON.results;
 }
 
-
 async function openDialog(index) {
     currentPokemonIndex = index;
    
@@ -184,6 +183,8 @@ async function openDialog(index) {
     document.getElementById("dialog-types").innerHTML =
         showTypeSymbols(index);
 
+    document.body.style.overflow = "hidden";
+
     dialogRef.showModal();
 }
 
@@ -195,7 +196,13 @@ document.getElementById("close-card").addEventListener("click", () => {
 dialogRef.addEventListener("click", (event) => {
     if (event.target === dialogRef) {
         dialogRef.close();
+    }else {
+        event.stopPropagation();
     }
+});
+
+dialogRef.addEventListener("close", () => {
+    document.body.style.overflow = "auto";
 });
 
 async function nextPokemon() {
@@ -221,15 +228,6 @@ async function nextPokemon() {
     showPokemonInDialog(pokemon);
 }
 
-
-// function previousPokemon() {
-//     currentIndex--; 
-//     if (currentIndex<0) {
-//           currentIndex=allPokemons.length-1;
-//     }
-    
-//     openDialog(currentIndex);
-// }
 async function previousPokemon() {
     currentPokemonIndex--;
 
@@ -245,6 +243,7 @@ async function previousPokemon() {
 
     showPokemonInDialog(pokemon);
 }
+
 function showPokemonInDialog(pokemon) {
     document.getElementById("dialog-name").innerText = pokemon.name;
 

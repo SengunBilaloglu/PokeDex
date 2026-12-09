@@ -135,7 +135,7 @@ main {
     transition: 0.5ms ease;
 }
 .arrow:hover{
-    font-size: 20px;
+    color: var(--hover-color);
 }
 
 .pokemon-id-name {
@@ -218,6 +218,7 @@ main {
 
 .dialog-card {
     width: 300px;
+    height: 600px;
     background-color: var(--primary-color);
     border-radius: 30px;
     text-align: center;
@@ -226,7 +227,7 @@ main {
 }
 
 .dialog-card>#dialog-img {
-    width: 200px;
+    width: 150px;
 }
 
 .dialog-header {
@@ -238,6 +239,13 @@ dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(3px);
 }
+.dialog-id-name{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-transform: capitalize;
+    margin-top: 20px;
+}
 
 .dialog-arrows>a {
     cursor: pointer;
@@ -248,6 +256,7 @@ dialog::backdrop {
     justify-content: space-between;
     align-items: center;
     height: 30px;    
+   
 }
 
 .close-btn {
