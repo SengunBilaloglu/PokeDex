@@ -1,71 +1,71 @@
 .normal {
-    background: linear-gradient(0deg, #A8A77A, #06171e);
+    background: linear-gradient(180deg, #A8A77A, #06171e);
 }
 
 .fire {
-    background: linear-gradient(0deg, #ee4930, #06171e);
+    background: linear-gradient(180deg, #ee4930, #06171e);
 }
 
 .water {
-    background: linear-gradient(0deg, #6390F0, #06171e);
+    background: linear-gradient(180deg, #6390F0, #06171e);
 }
 
 .electric {
-    background: linear-gradient(0deg, #F7D02C, #06171e);
+    background: linear-gradient(180deg, #F7D02C, #06171e);
 }
 
 .grass {
-    background: linear-gradient(0deg, #7AC74C, #06171e);
+    background: linear-gradient(180deg, #7AC74C, #06171e);
 }
 
 .ice {
-    background: linear-gradient(0deg, #96D9D6, #06171e);
+    background: linear-gradient(180deg, #96D9D6, #06171e);
 }
 
 .fighting {
-    background: linear-gradient(0deg, #C22E28, #06171e);
+    background: linear-gradient(180deg, #C22E28, #06171e);
 }
 
 .poison {
-    background: linear-gradient(0deg, #A33EA1, #06171e);
+    background: linear-gradient(180deg, #A33EA1, #06171e);
 }
 
 .ground {
-    background: linear-gradient(0deg, #E2BF65, #06171e);
+    background: linear-gradient(180deg, #E2BF65, #06171e);
 }
 
 .flying {
-    background: linear-gradient(0deg, #A98FF3, #06171e);
+    background: linear-gradient(180deg, #A98FF3, #06171e);
 }
 
 .psychic {
-    background: linear-gradient(0deg, #F95587, #06171e);
+    background: linear-gradient(180deg, #F95587, #06171e);
 }
 
 .bug {
-    background: linear-gradient(0deg, #A6B91A, #06171e);
+    background: linear-gradient(180deg, #A6B91A, #06171e);
 }
 
 .rock {
-    background: linear-gradient(0deg, #B6A136, #06171e);
+    background: linear-gradient(180deg, #B6A136, #06171e);
 }
 
 .ghost {
-    background: linear-gradient(0deg, #735797, #06171e);
+    background: linear-gradient(180deg, #735797, #06171e);
 }
 
 .dragon {
-    background: linear-gradient(0deg, #6F35FC, #06171e);
+    background: linear-gradient(180deg, #6F35FC, #06171e);
 }
 
 .dark {
-    background: linear-gradient(0deg, #705746, #06171e);
+    background: linear-gradient(180deg, #705746, #06171e);
 }
 
 .steel {
-    background: linear-gradient(0deg, #B7B7CE, #06171e);
+    background: linear-gradient(180deg, #B7B7CE, #06171e);
 }
 
 .fairy {
-    background: linear-gradient(0deg, #D685AD, #06171e);
+    background: linear-gradient(180deg, #D685AD, #06171e);
 }
