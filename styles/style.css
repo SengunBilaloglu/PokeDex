@@ -242,7 +242,8 @@ dialog::backdrop {
 }
 .dialog-id-name{
     display: flex;
-    justify-content: right;
+    justify-content: space-between;
+    flex-direction: row-reverse;
     align-items: baseline;
     gap: 20px;
     text-transform: capitalize;
@@ -256,6 +257,7 @@ dialog::backdrop {
 .dialog-name{
     font-size: 20px;
     font-weight: bold;
+    margin-left: 20px;
 }
 .dialog-arrows>a {
     cursor: pointer;

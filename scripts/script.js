@@ -156,6 +156,7 @@ let currentPokemonIndex = 0;
 let allPokemons=[];
 
 async function getAllPokemons() {
+    if (allPokemons.length > 0) return;
     let response=await fetch(
         "https://pokeapi.co/api/v2/pokemon?limit=2000"
     );
@@ -164,6 +165,7 @@ async function getAllPokemons() {
 }
 
 async function openDialog(index) {
+    await getAllPokemons();
     currentPokemonIndex = index;
    
     let pokemon = myResponseJSON[index];
@@ -172,20 +174,33 @@ async function openDialog(index) {
         p => p.name === pokemon.name
     );
 
-    document.getElementById("dialog-name").innerText = pokemon.name;
-    document.getElementById("dialog-img").src = pokemon.sprites.other["official-artwork"].front_default;
-    document.getElementById("dialog-img").alt =
-        pokemon.name;
+       if (currentPokemonIndex === -1) {
+        console.error("Pokemon bulunamadı!");
+        return;
+    }
 
-    document.getElementById("dialog-id").innerText =
-        "#" + pokemon.id;
-
-    document.getElementById("dialog-types").innerHTML =
-        showTypeSymbols(index);
+    showPokemonInDialog(pokemon);
 
     document.body.style.overflow = "hidden";
 
-    dialogRef.showModal();
+    if (!dialogRef.open) {
+        dialogRef.showModal();
+    }
+
+    // document.getElementById("dialog-name").innerText = pokemon.name;
+    // document.getElementById("dialog-img").src = pokemon.sprites.other["official-artwork"].front_default;
+    // document.getElementById("dialog-img").alt =
+    //     pokemon.name;
+
+    // document.getElementById("dialog-id").innerText =
+    //     "#" + pokemon.id;
+
+    // document.getElementById("dialog-types").innerHTML =
+    //     showTypeSymbols(index);
+
+    // document.body.style.overflow = "hidden";
+
+    // dialogRef.showModal();
 }
 
 
@@ -206,12 +221,7 @@ dialogRef.addEventListener("close", () => {
 });
 
 async function nextPokemon() {
-    // currentIndex++;  
-    // if (currentIndex>=allPokemons.length) {
-    //         currentIndex=0;
-    // }
-    
-    // openDialog(currentIndex);
+    await getAllPokemons();
 
     currentPokemonIndex++;
 
@@ -229,6 +239,7 @@ async function nextPokemon() {
 }
 
 async function previousPokemon() {
+    await getAllPokemons();
     currentPokemonIndex--;
 
     if (currentPokemonIndex < 0) {
@@ -273,4 +284,9 @@ function showPokemonInDialog(pokemon) {
     }
 
     document.getElementById("dialog-types").innerHTML = typeImages;
+     
+    // document.getElementById("pokemon-hero").style.setProperty(
+    //     "--pokemon-color",
+    //     getPokemonColor(pokemon.types[0].type.name)
+    // );
 }
