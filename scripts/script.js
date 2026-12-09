@@ -178,6 +178,7 @@ async function openDialog(index) {
         console.error("Pokemon bulunamadı!");
         return;
     }
+    await showPokemonDetails(pokemon);
 
     showPokemonInDialog(pokemon);
 
@@ -186,21 +187,6 @@ async function openDialog(index) {
     if (!dialogRef.open) {
         dialogRef.showModal();
     }
-
-    // document.getElementById("dialog-name").innerText = pokemon.name;
-    // document.getElementById("dialog-img").src = pokemon.sprites.other["official-artwork"].front_default;
-    // document.getElementById("dialog-img").alt =
-    //     pokemon.name;
-
-    // document.getElementById("dialog-id").innerText =
-    //     "#" + pokemon.id;
-
-    // document.getElementById("dialog-types").innerHTML =
-    //     showTypeSymbols(index);
-
-    // document.body.style.overflow = "hidden";
-
-    // dialogRef.showModal();
 }
 
 
@@ -289,4 +275,30 @@ function showPokemonInDialog(pokemon) {
     //     "--pokemon-color",
     //     getPokemonColor(pokemon.types[0].type.name)
     // );
+}
+
+async function showPokemonDetails(pokemon) {
+    const aboutRef = document.getElementById("about-content");
+    const statsRef = document.getElementById("stats-content");
+    const evolutionRef = document.getElementById("evolution-content");
+
+    aboutRef.innerHTML = `<div class="loader"></div>`;
+    statsRef.innerHTML = `<div class="loader"></div>`;
+    evolutionRef.innerHTML = `<div class="loader"></div>`;
+
+    try {
+        const speciesResponse = await fetch(pokemon.species.url);
+        const species = await speciesResponse.json();
+
+        showAbout(pokemon, species);
+        showStats(pokemon);
+
+        const evolutionResponse = await fetch(species.evolution_chain.url);
+        const evolutionData = await evolutionResponse.json();
+
+        showEvolution(evolutionData.chain);
+
+    } catch (error) {
+        console.error("Pokemon details error:", error);
+    }
 }
