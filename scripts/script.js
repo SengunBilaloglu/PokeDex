@@ -178,7 +178,7 @@ async function openDialog(index) {
         console.error("Pokemon bulunamadı!");
         return;
     }
-    await showPokemonDetails(pokemon);
+    // await showPokemonDetails(pokemon);
 
     showPokemonInDialog(pokemon);
 
@@ -241,7 +241,7 @@ async function previousPokemon() {
     showPokemonInDialog(pokemon);
 }
 
-function showPokemonInDialog(pokemon) {
+async function showPokemonInDialog(pokemon) {
     document.getElementById("dialog-name").innerText = pokemon.name;
 
     document.getElementById("dialog-img").src =
@@ -270,13 +270,80 @@ function showPokemonInDialog(pokemon) {
     }
 
     document.getElementById("dialog-types").innerHTML = typeImages;
-     
+    await showPokemonDetails(pokemon);
     // document.getElementById("pokemon-hero").style.setProperty(
     //     "--pokemon-color",
     //     getPokemonColor(pokemon.types[0].type.name)
     // );
 }
 
+// async function showPokemonDetails(pokemon) {
+//     const aboutRef = document.getElementById("about-content");
+//     const statsRef = document.getElementById("stats-content");
+//     const evolutionRef = document.getElementById("evolution-content");
+
+//     aboutRef.innerHTML = `<div class="loader"></div>`;
+//     statsRef.innerHTML = `<div class="loader"></div>`;
+//     evolutionRef.innerHTML = `<div class="loader"></div>`;
+
+//     try {
+//         const speciesResponse = await fetch(pokemon.species.url);
+//         const species = await speciesResponse.json();
+
+//         showAbout(pokemon, species);
+//         showStats(pokemon);
+
+//         const evolutionResponse = await fetch(species.evolution_chain.url);
+//         const evolutionData = await evolutionResponse.json();
+
+//         showEvolution(evolutionData.chain);
+
+//     } catch (error) {
+//         console.error("Pokemon details error:", error);
+//     }
+// }
+
+// async function showPokemonDetails(pokemon) {
+//     const aboutRef = document.getElementById("about-content");
+//     const statsRef = document.getElementById("stats-content");
+//     const evolutionRef = document.getElementById("evolution-content");
+
+//     aboutRef.innerHTML = `<div class="loader"></div>`;
+//     statsRef.innerHTML = `<div class="loader"></div>`;
+//     evolutionRef.innerHTML = `<div class="loader"></div>`;
+
+//     try {
+//         const speciesResponse = await fetch(pokemon.species.url);
+
+//         if (!speciesResponse.ok) {
+//             throw new Error("Species verisi alınamadı.");
+//         }
+
+//         const species = await speciesResponse.json();
+
+//         showAbout(pokemon, species);
+//         showStats(pokemon);
+
+//         const evolutionResponse = await fetch(
+//             species.evolution_chain.url
+//         );
+
+//         if (!evolutionResponse.ok) {
+//             throw new Error("Evolution verisi alınamadı.");
+//         }
+
+//         const evolutionData = await evolutionResponse.json();
+
+//         await showEvolution(evolutionData.chain);
+
+//     } catch (error) {
+//         console.error("Pokemon details error:", error);
+
+//         aboutRef.innerHTML = "<p>About bilgileri yüklenemedi.</p>";
+//         statsRef.innerHTML = "<p>Stats bilgileri yüklenemedi.</p>";
+//         evolutionRef.innerHTML = "<p>Evolution bilgileri yüklenemedi.</p>";
+//     }
+// }
 async function showPokemonDetails(pokemon) {
     const aboutRef = document.getElementById("about-content");
     const statsRef = document.getElementById("stats-content");
@@ -286,20 +353,44 @@ async function showPokemonDetails(pokemon) {
     statsRef.innerHTML = `<div class="loader"></div>`;
     evolutionRef.innerHTML = `<div class="loader"></div>`;
 
+    // Stats
+    showStats(pokemon);
+
+    // About
     try {
         const speciesResponse = await fetch(pokemon.species.url);
+
+        if (!speciesResponse.ok) {
+            throw new Error(`Species API Error: ${speciesResponse.status}`);
+        }
+
         const species = await speciesResponse.json();
 
         showAbout(pokemon, species);
-        showStats(pokemon);
 
-        const evolutionResponse = await fetch(species.evolution_chain.url);
-        const evolutionData = await evolutionResponse.json();
+        // Evolution
+        try {
+            const evolutionResponse = await fetch(
+                species.evolution_chain.url
+            );
 
-        showEvolution(evolutionData.chain);
+            if (!evolutionResponse.ok) {
+                throw new Error(`Evolution API Error: ${evolutionResponse.status}`);
+            }
+
+            const evolutionData = await evolutionResponse.json();
+
+            await showEvolution(evolutionData.chain);
+
+        } catch (error) {
+            console.error("Evolution error:", error);
+            evolutionRef.innerHTML = "<p>Evolution bilgileri yüklenemedi.</p>";
+        }
 
     } catch (error) {
-        console.error("Pokemon details error:", error);
+        console.error("About error:", error);
+        aboutRef.innerHTML = "<p>About bilgileri yüklenemedi.</p>";
+        evolutionRef.innerHTML = "<p>Evolution bilgileri yüklenemedi.</p>";
     }
 }
 
@@ -347,7 +438,76 @@ function showStats(pokemon) {
         </div>
     `;
 }
+function showAbout(pokemon, species) {
+    const aboutRef = document.getElementById("about-content");
 
+    const genus = species.genera?.find(
+        item => item.language.name === "en"
+    );
+
+    const genderRate = species.gender_rate;
+
+    let genderInfo = "Unknown";
+
+    if (genderRate === -1) {
+        genderInfo = "Genderless";
+    } else if (genderRate !== undefined && genderRate !== null) {
+        const female = genderRate * 12.5;
+        const male = 100 - female;
+
+        genderInfo = `
+            <span>♂ ${male}%</span>
+            <span>♀ ${female}%</span>
+        `;
+    }
+
+    const abilities = pokemon.abilities?.map(
+        item => item.ability.name
+    ).join(", ") || "Unknown";
+
+    const eggGroups = species.egg_groups?.map(
+        item => item.name
+    ).join(", ") || "Unknown";
+
+    aboutRef.innerHTML = `
+        <div class="info-row">
+            <span>Species</span>
+            <span>${genus?.genus || pokemon.name}</span>
+        </div>
+
+        <div class="info-row">
+            <span>Height</span>
+            <span>${(pokemon.height / 10).toFixed(2)} m</span>
+        </div>
+
+        <div class="info-row">
+            <span>Weight</span>
+            <span>${(pokemon.weight / 10).toFixed(1)} kg</span>
+        </div>
+
+        <div class="info-row">
+            <span>Abilities</span>
+            <span>${abilities}</span>
+        </div>
+
+        <h4>Breeding</h4>
+
+        <div class="info-row">
+            <span>Gender</span>
+            <span>${genderInfo}</span>
+        </div>
+
+        <div class="info-row">
+            <span>Egg Groups</span>
+            <span>${eggGroups}</span>
+        </div>
+
+        <div class="info-row">
+            <span>Egg Cycle</span>
+            <span>${species.hatch_counter ?? "Unknown"}</span>
+        </div>
+    `;
+}
 async function showEvolution(chain) {
     const evolutionRef =
         document.getElementById("evolution-content");
