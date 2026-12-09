@@ -91,6 +91,7 @@ function showTypeImages(pokeIndex) {
     }
     return typeImages;
 }
+
 function showTypeSymbols(pokeIndex) {
     let typeImages = "";
 
@@ -145,7 +146,6 @@ async function searchPokemons() {
     } catch (error) {
         contentRef.innerHTML =
             "<h2 class='not-found'>Error!</h2>";
-
         console.error(error);
     }
 }
