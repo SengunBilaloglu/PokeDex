@@ -28,23 +28,35 @@
     </div>
 
     <dialog id="dialog-card" class="dialog-card">
-        
+
         <span class="dialog-header">
             <button class="close-btn" id="close-card" aria-label="Close">×</button>
         </span>
         <div class="dialog-id-name">
             <h5 id="dialog-id" class="dialog-id""></h5>
-            <h5 id="dialog-name" class="dialog-name"></h5>
+            <h5 id=" dialog-name" class="dialog-name"></h5>
         </div>
         <div id="dialog-types" class="type-images"></div>
-                
+
         <div class="dialog-arrows">
-            <a class="arrow" onclick="previousPokemon()"><p>&#129092;</p></a>
+            <a class="arrow" onclick="previousPokemon()">
+                <p>&#129092;</p>
+            </a>
             <img id="dialog-img" src="" alt="">
             <a class="arrow" onclick="nextPokemon()">&#129094;</a>
         </div>
         <div id="dialog-info" class="dialog-info">
-            
+            <div class="dialog-tabs">
+                <button class="tab-btn active" data-tab="about">About</button>
+                <button class="tab-btn" data-tab="stats">Stats</button>
+                <button class="tab-btn" data-tab="evolution">Evolution</button>
+            </div>
+
+            <div id="about-content" class="tab-content active"></div>
+
+            <div id="stats-content" class="tab-content"></div>
+
+            <div id="evolution-content" class="tab-content"></div>
         </div>
 
     </dialog>
