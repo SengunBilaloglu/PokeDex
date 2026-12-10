@@ -79,7 +79,6 @@ function showTypeSymbols(pokeIndex) {
 
 async function searchPokemons() {
     let keyword = inputRef.value.toLowerCase().trim();
-    let searchResults = [];
     let contentRef = document.getElementById("content");
     if (keyword.length < 3) {
         getPokemons();
@@ -89,28 +88,32 @@ async function searchPokemons() {
     contentRef.innerHTML = `<div class="loader"></div>`;
     document.getElementById("load-more").style.display = "none";
     try {
-        let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=1351`);
-        let responseJSON = await myResponse.json();
-        searchResults = responseJSON.results.filter(pokemon => pokemon.name.includes(keyword));
-        if (searchResults.length === 0) {
-            myResponseJSON = [];
-            showPokemons();
+        let newPokemons = await fetchSearchResults(keyword);
+        myResponseJSON = newPokemons;
+        if (newPokemons.length === 0) {
             contentRef.innerHTML = "<h2 class='not-found'>Pokemon not found!</h2>";
             return;
         }
-        let newPokemons = await Promise.all(
-            searchResults.map(async (pokemon) => {
-                let response = await fetch(pokemon.url);
-                return await response.json();
-            })
-        );
-        myResponseJSON = newPokemons;
         showPokemons();
     } catch (error) {
         contentRef.innerHTML = "<h2 class='not-found'>Error!</h2>";
         console.error(error);
     }
 }
+
+async function fetchSearchResults(keyword) {
+    let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=1351`);
+    let responseJSON = await myResponse.json();
+    let searchResults = responseJSON.results.filter(pokemon => pokemon.name.includes(keyword));
+    let newPokemons = await Promise.all(
+        searchResults.map(async (pokemon) => {
+            let response = await fetch(pokemon.url);
+            return await response.json();
+        })
+    );
+    return newPokemons;
+}
+
 
 async function getAllPokemons() {
     if (allPokemons.length > 0) return;
