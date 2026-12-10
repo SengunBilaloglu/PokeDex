@@ -246,11 +246,20 @@ function showStats(pokemon) {
         speed: "Speed"
     };
     const maxStat = 255;
-    statsRef.innerHTML = pokemon.stats.map(stat => {
+    const statsHTML = pokemon.stats.map(stat => {
         const name = statNames[stat.stat.name];
         const value = stat.base_stat;
         const percentage = (value / maxStat) * 100;
-        return `
+        return showStatsTemplate(name, value, percentage);
+    }).join("");
+    const total = pokemon.stats.reduce(
+        (sum, stat) => sum + stat.base_stat, 0
+    );
+    statsRef.innerHTML = statsHTML + showTotalStatsTemplate(total);
+}
+
+function showStatsTemplate(name, value, percentage) {
+    return  `
             <div class="stat-row">
                 <span class="stat-name">${name}</span>
                 <span class="stat-value">${value}</span>
@@ -262,11 +271,10 @@ function showStats(pokemon) {
                 </div>
             </div>
         `;
-    }).join("");
-    const total = pokemon.stats.reduce(
-        (sum, stat) => sum + stat.base_stat, 0
-    );
-    statsRef.innerHTML += `
+}
+
+function showTotalStatsTemplate(total) {
+    return `
         <div class="info-row total-stat">
             <span>Total</span>
             <span>${total}</span>
