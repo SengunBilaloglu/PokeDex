@@ -247,6 +247,7 @@ body {
 #dialog-img {
     width: 200px;
     margin-top: -100px;
+    transform: translateY(20px);
 }
 
 .dialog-header {
