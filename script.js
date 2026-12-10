@@ -284,44 +284,21 @@ function showAbout(pokemon, species) {
             <span>♀ ${female}%</span>
         `;
     }
-
     const abilities = pokemon.abilities?.map(
         item => item.ability.name
     ).join(", ") || "Unknown";
     const eggGroups = species.egg_groups?.map(
         item => item.name
     ).join(", ") || "Unknown";
-    aboutRef.innerHTML = `
-        <div class="info-row">
-            <span>Species</span>
-            <span>${genus?.genus || pokemon.name}</span>
-        </div>
-        <div class="info-row">
-            <span>Height</span>
-            <span>${(pokemon.height / 10).toFixed(2)} m</span>
-        </div>
-        <div class="info-row">
-            <span>Weight</span>
-            <span>${(pokemon.weight / 10).toFixed(1)} kg</span>
-        </div>
-        <div class="info-row">
-            <span>Abilities</span>
-            <span>${abilities}</span>
-        </div>
-        <h4>Breeding</h4>
-        <div class="info-row">
-            <span>Gender</span>
-            <span>${genderInfo}</span>
-        </div>
-        <div class="info-row">
-            <span>Egg Groups</span>
-            <span>${eggGroups}</span>
-        </div>
-        <div class="info-row">
-            <span>Egg Cycle</span>
-            <span>${species.hatch_counter ?? "Unknown"}</span>
-        </div>
-    `;
+    const aboutHTML = showAboutTemplate(
+        pokemon,
+        species,
+        genus,
+        genderInfo,
+        abilities,
+        eggGroups
+    );
+    aboutRef.innerHTML = aboutHTML;
 }
 
 async function showEvolution(chain) {
