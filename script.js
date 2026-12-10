@@ -204,6 +204,12 @@ async function showPokemonDetails(pokemon) {
     statsRef.innerHTML = `<div class="loader"></div>`;
     evolutionRef.innerHTML = `<div class="loader"></div>`;
     showStats(pokemon);
+    await fetchPokemonSpecies(pokemon);
+}
+
+async function fetchPokemonSpecies(pokemon) {
+    const aboutRef = document.getElementById("about-content");
+    const evolutionRef = document.getElementById("evolution-content");
     try {
         const speciesResponse = await fetch(pokemon.species.url);
         if (!speciesResponse.ok) {
@@ -212,9 +218,7 @@ async function showPokemonDetails(pokemon) {
         const species = await speciesResponse.json();
         showAbout(pokemon, species);
         try {
-            const evolutionResponse = await fetch(
-                species.evolution_chain.url
-            );
+            const evolutionResponse = await fetch(species.evolution_chain.url);
             if (!evolutionResponse.ok) {
                 throw new Error(`Evolution API Error: ${evolutionResponse.status}`);
             }
@@ -222,12 +226,12 @@ async function showPokemonDetails(pokemon) {
             await showEvolution(evolutionData.chain);
         } catch (error) {
             console.error("Evolution error:", error);
-            evolutionRef.innerHTML = "<p>Evolution bilgileri yüklenemedi.</p>";
+            evolutionRef.innerHTML = "<p>Evolution can not be dowloaded.</p>";
         }
     } catch (error) {
         console.error("About error:", error);
-        aboutRef.innerHTML = "<p>About bilgileri yüklenemedi.</p>";
-        evolutionRef.innerHTML = "<p>Evolution bilgileri yüklenemedi.</p>";
+        aboutRef.innerHTML = "<p>About can not be dowloaded.</p>";
+        evolutionRef.innerHTML = "<p>Evolution can not be dowloadedi.</p>";
     }
 }
 
