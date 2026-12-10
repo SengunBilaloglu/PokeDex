@@ -15,7 +15,6 @@ async function getPokemons() {
     try {
         let myResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
         let responseJSON = await myResponse.json();
-
         let newPokemons = await Promise.all(
             responseJSON.results.map(async (pokemon) => {
                 let response = await fetch(pokemon.url);
@@ -135,22 +134,6 @@ async function openDialog(index) {
         dialogRef.showModal();
     }
 }
-
-document.getElementById("close-card").addEventListener("click", () => {
-    dialogRef.close();
-});
-
-dialogRef.addEventListener("click", (event) => {
-    if (event.target === dialogRef) {
-        dialogRef.close();
-    } else {
-        event.stopPropagation();
-    }
-});
-
-dialogRef.addEventListener("close", () => {
-    document.body.style.overflow = "auto";
-});
 
 async function nextPokemon() {
     await getAllPokemons();
